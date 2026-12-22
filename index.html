@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Междугородние звонки</title>
+  <meta name="description" content="Разговоры междугородней АТС: время и сумма по городам">
+  <meta name="author" content="Чикатуев">
+  <meta name="theme-color" content="#123a40">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Звонки">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-512.png">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Экран 1: города, итог и список разговоров -->
+  <div id="screenList" class="screen">
+    <h1>Междугородние звонки</h1>
+
+    <div class="dial" id="dial" role="group" aria-label="Выберите город"></div>
+
+    <section class="result" aria-live="polite">
+      <h2 id="resultCity"></h2>
+      <dl>
+        <div><dt>Общее время</dt><dd id="resultTime"></dd></div>
+        <div><dt>Сумма</dt><dd id="resultSum"></dd></div>
+      </dl>
+    </section>
+
+    <div class="controls">
+      <input type="search" id="search" placeholder="Номер телефона или город" aria-label="Поиск разговора">
+      <select id="sort" aria-label="Порядок">
+        <option value="date">Сначала новые</option>
+        <option value="minutes">Сначала долгие</option>
+        <option value="sum">Сначала дорогие</option>
+      </select>
+    </div>
+
+    <div id="calls"></div>
+
+    <footer>
+      <a href="#new" class="call-button">Записать разговор</a>
+      <button type="button" id="restore">Вернуть примеры</button>
+      <p>Приложение сделал Чикатуев</p>
+    </footer>
+  </div>
+
+  <!-- Экран 2: один разговор -->
+  <div id="screenForm" class="screen" hidden>
+    <a href="#" class="back">
+      <svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg>
+      К списку
+    </a>
+    <h1 id="formTitle"></h1>
+
+    <form id="form">
+      <label>Город
+        <input name="city" list="cities" required maxlength="40" autocomplete="off">
+      </label>
+      <datalist id="cities"></datalist>
+      <label>Код города
+        <input name="code" inputmode="numeric" pattern="[0-9]{3,5}" required title="От 3 до 5 цифр">
+      </label>
+      <label>Номер телефона абонента
+        <input name="phone" type="tel" pattern="[0-9 +\(\)\-]{5,20}" required title="Только цифры, пробелы и дефисы">
+      </label>
+      <label>Дата разговора
+        <input name="date" type="date" required>
+      </label>
+      <label>Время разговора, минут
+        <input name="minutes" type="number" inputmode="numeric" min="1" max="1440" step="1" required>
+      </label>
+      <label>Тариф, ₽ за минуту
+        <input name="tariff" type="number" inputmode="decimal" min="0.1" step="0.1" required>
+      </label>
+      <p class="price" id="price"></p>
+      <button type="submit" class="call-button">Сохранить</button>
+      <button type="button" class="erase" id="erase">Удалить разговор</button>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
